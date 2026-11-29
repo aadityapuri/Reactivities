@@ -1,7 +1,10 @@
 import { Group } from "@mui/icons-material";
 import { AppBar, Box, Button, Container, MenuItem, MenuList, Toolbar, Typography } from "@mui/material";
 
-export default function NavBar() {
+type Props = {
+  showCreateActivityForm: () => void;
+}
+export default function NavBar({showCreateActivityForm} : Props) {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static" sx={{
@@ -26,7 +29,13 @@ export default function NavBar() {
                   Contact
               </MenuItem>
             </MenuList>
-            <Button size="large" variant="contained" color="warning">Create Activity</Button>
+            <Button 
+              size="large" 
+              variant="contained" 
+              color="warning"
+              onClick={showCreateActivityForm}
+            >
+              Create Activity</Button>
           </Toolbar>
         </Container>
       </AppBar>
