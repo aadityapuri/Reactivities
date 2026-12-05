@@ -8,7 +8,7 @@ type Props = {
 }
 export default function ActivityForm({ activity, closeForm }: Props) {
 
-  const { updateActivity } = useActivities();
+  const { updateActivity, createActivity } = useActivities();
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>)=>{
     event.preventDefault();
@@ -19,8 +19,11 @@ export default function ActivityForm({ activity, closeForm }: Props) {
     if(activity){
       data.id = activity.id;
       await updateActivity.mutateAsync(data as unknown as Activity);
-      closeForm();
     }
+    else{
+      await createActivity.mutateAsync(data as unknown as Activity);
+    }
+    closeForm();
     console.log(data);
     
     // submitForm(data as unknown as Activity);
@@ -49,7 +52,7 @@ export default function ActivityForm({ activity, closeForm }: Props) {
             type="submit" 
             color="success" 
             variant="contained"
-            loading={updateActivity.isPending}
+            loading={updateActivity.isPending || createActivity.isPending}
           >
             Submit
           </Button>
