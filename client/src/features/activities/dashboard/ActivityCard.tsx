@@ -3,9 +3,8 @@ import { useActivities } from "../../../lib/hooks/useActivities";
 
 type Props = {
   activity: Activity;
-  selectActivity: (id: string) => void;
 }
-export default function ActivityCard({ activity, selectActivity }: Props) {
+export default function ActivityCard({ activity }: Props) {
   const { deleteActivity } = useActivities();
 
   const handleDeleteActivity = async(id: string) => {
@@ -25,7 +24,7 @@ export default function ActivityCard({ activity, selectActivity }: Props) {
         <Box sx={{display: 'flex',gap: 3}} >
           <Button 
             size="medium" variant="contained" 
-            onClick={() => selectActivity(activity.id)} 
+            onClick={() => {}} 
             loading={deleteActivity.isPending}
           >View</Button>
           <Button 

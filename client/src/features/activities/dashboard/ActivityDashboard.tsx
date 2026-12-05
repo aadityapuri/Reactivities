@@ -1,47 +1,20 @@
-import { Grid } from "@mui/material";
+import { Grid, Typography } from "@mui/material";
 import ActivityList from "./ActivityList";
-import ActivityDetails from "../details/ActivityDetails";
-import ActivityForm from "../form/ActivityForm";
+import { useActivities } from "../../../lib/hooks/useActivities";
 
-type Props = {
-  activities: Activity[];
-  selectedActivity?: Activity;
-  selectActivity: (id: string) => void;
-  cancelSelectedActivity: () => void;
-  editMode: boolean;
-  openForm: (id: string) => void;
-  closeForm: () => void;
-}
 
-export default function ActivityDashboard({ activities, 
-    selectedActivity, 
-    selectActivity, 
-    cancelSelectedActivity, 
-    editMode, 
-    openForm, 
-    closeForm
-  }: Props) {
+export default function ActivityDashboard() {
+  const { activities } = useActivities();
+
+  if(!activities) return <Typography variant="h3">Loading...</Typography>
+
   return (
     <Grid container spacing={3}>
       <Grid size={7}>
-        <ActivityList 
-          activities={activities} 
-          selectActivity = {selectActivity}
-        />
+        <ActivityList />
       </Grid>
       <Grid size={5}>
-        {selectedActivity && 
-          !editMode &&
-          <ActivityDetails 
-            selectedActivity={selectedActivity} 
-            cancelSelectedActivity={cancelSelectedActivity} 
-            openForm={openForm}
-          />}
-        {editMode && 
-          <ActivityForm 
-            closeForm={closeForm} 
-            activity={selectedActivity}
-          />}
+        Activity filters go here
       </Grid>
     </Grid>
   )
