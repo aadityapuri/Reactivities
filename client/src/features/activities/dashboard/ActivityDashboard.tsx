@@ -11,7 +11,6 @@ type Props = {
   editMode: boolean;
   openForm: (id: string) => void;
   closeForm: () => void;
-  submitForm : (activity: Activity) => void;
   deleteActivity : (id: string) => void;
 }
 
@@ -22,7 +21,6 @@ export default function ActivityDashboard({ activities,
     editMode, 
     openForm, 
     closeForm,
-    submitForm,
     deleteActivity
   }: Props) {
   return (
@@ -38,15 +36,14 @@ export default function ActivityDashboard({ activities,
         {selectedActivity && 
           !editMode &&
           <ActivityDetails 
-            activity={selectedActivity} 
+            selectedActivity={selectedActivity} 
             cancelSelectedActivity={cancelSelectedActivity} 
             openForm={openForm}
           />}
         {editMode && 
           <ActivityForm 
             closeForm={closeForm} 
-            activity={selectedActivity} 
-            submitForm={submitForm}
+            activity={selectedActivity}
           />}
       </Grid>
     </Grid>

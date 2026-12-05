@@ -1,9 +1,8 @@
 import { Box, Container, CssBaseline, Typography } from "@mui/material";
-import axios from "axios";
 import { useState } from "react"
 import NavBar from "./NavBar";
 import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
-import { useQuery } from "@tanstack/react-query";
+import { useActivities } from "../../lib/hooks/useActivities";
 
 function App() {
   // const [activities, setActivities] = useState<Activity[]>([]);
@@ -15,16 +14,10 @@ function App() {
   //   .then(response => setActivities(response.data))
   // }, [])
 
-  const {data: activities, isPending} = useQuery({
-    queryKey: ["activities"],
-    queryFn: async ()=> {
-      const response = await axios.get<Activity[]>('https://localhost:5001/api/activities');
-      return response.data;
-    }
-  })
+  const {activities, isPending} = useActivities();
 
   const handleSelectedActivity = (id: string) => {
-    // setSelectedActivity(activities.find(x => x.id===id));
+    setSelectedActivity(activities!.find(x => x.id===id));
     console.log(id);
   }
 
@@ -42,18 +35,18 @@ function App() {
     SetEditMode(false);
   }
 
-  const handleSubmitForm = (activity: Activity) => {
-    // if(activity.id){
-    //   setActivities(activities.map(x=> x.id===activity.id ? activity : x))
-    // }
-    // else{
-    //   const newActivity = {...activity, id:activities.length.toString()};
-    //   setActivities([...activities, newActivity]);
-    // }
-    console.log(activity);
-    SetEditMode(false);
-    setSelectedActivity(activity);
-  }
+  // const handleSubmitForm = (activity: Activity) => {
+  //   // if(activity.id){
+  //   //   setActivities(activities.map(x=> x.id===activity.id ? activity : x))
+  //   // }
+  //   // else{
+  //   //   const newActivity = {...activity, id:activities.length.toString()};
+  //   //   setActivities([...activities, newActivity]);
+  //   // }
+  //   console.log(activity);
+  //   SetEditMode(false);
+  //   setSelectedActivity(activity);
+  // }
 
   const handleDeleteActivity = (id: string) => {
     // setActivities(activities.filter(x => x.id !== id));
@@ -78,7 +71,6 @@ function App() {
               editMode={editMode}
               openForm={handleOpenForm}
               closeForm={handleCloseForm}
-              submitForm={handleSubmitForm}
               deleteActivity={handleDeleteActivity}
             />
           )
