@@ -14,7 +14,7 @@ function App() {
   //   .then(response => setActivities(response.data))
   // }, [])
 
-  const {activities, isPending} = useActivities();
+  const {activities, isPending } = useActivities();
 
   const handleSelectedActivity = (id: string) => {
     setSelectedActivity(activities!.find(x => x.id===id));
@@ -48,10 +48,11 @@ function App() {
   //   setSelectedActivity(activity);
   // }
 
-  const handleDeleteActivity = (id: string) => {
-    // setActivities(activities.filter(x => x.id !== id));
-    console.log(id);
-  }
+  // const handleDeleteActivity = async(id: string) => {
+  //   await deleteActivity.mutateAsync(id);
+  //   // setActivities(activities.filter(x => x.id !== id));
+  //   console.log(id);
+  // }
 
   return (
     <Box sx={{bgcolor: '#eeeeee', minHeight: '100vh'}}>
@@ -71,7 +72,7 @@ function App() {
               editMode={editMode}
               openForm={handleOpenForm}
               closeForm={handleCloseForm}
-              deleteActivity={handleDeleteActivity}
+              // deleteActivity={handleDeleteActivity}
             />
           )
         }
