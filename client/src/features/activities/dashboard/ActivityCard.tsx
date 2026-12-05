@@ -1,5 +1,6 @@
 import { Box, Button, Card, CardActions, CardContent, Chip, Typography } from "@mui/material"
 import { useActivities } from "../../../lib/hooks/useActivities";
+import { Link } from "react-router";
 
 type Props = {
   activity: Activity;
@@ -24,7 +25,8 @@ export default function ActivityCard({ activity }: Props) {
         <Box sx={{display: 'flex',gap: 3}} >
           <Button 
             size="medium" variant="contained" 
-            onClick={() => {}} 
+            component={Link}
+            to={`/activities/${activity.id}`} 
             loading={deleteActivity.isPending}
           >View</Button>
           <Button 
